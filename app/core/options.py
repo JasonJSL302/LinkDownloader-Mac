@@ -69,11 +69,11 @@ def _find_js_runtimes(verify=True):
     for name in ('deno', 'node', 'bun'):
         if name in runtimes:
             continue
-        bundled = os.path.join(ROOT, 'runtime', f'{name}.exe')
+        bundled = os.path.join(ROOT, 'runtime', name + ('.exe' if os.name == 'nt' else ''))
         if os.path.isfile(bundled):
             runtimes[name] = {'path': bundled}
         elif shutil.which(name):
-            runtimes[name] = {}
+            runtimes[name] = {'path': shutil.which(name)}
     return runtimes
 
 

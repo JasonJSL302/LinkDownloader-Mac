@@ -4,6 +4,7 @@
 QQ、微信里太大的 GIF 别人看到的只是一张静图，所以默认压到 1 MB 以内：
 先减颜色（256 → 128，几乎看不出来），再降帧率（最低 10 帧），最后才缩小尺寸，直到够小。
 """
+from .config import tool_name
 import json
 import os
 import subprocess
@@ -51,7 +52,7 @@ def note(w, h, fps, gw, gh, gif_fps):
 
 
 def _probe(ffmpeg, src):
-    out = subprocess.run([os.path.join(os.path.dirname(ffmpeg), 'ffprobe.exe'), '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+    out = subprocess.run([os.path.join(os.path.dirname(ffmpeg), tool_name('ffprobe')), '-v', 'error', '-select_streams', 'v:0', '-show_entries',
                           'stream=width,height,avg_frame_rate:format=duration', '-of', 'json', src],
                          capture_output=True, creationflags=_NO_WINDOW, timeout=60).stdout
     d = json.loads(out)

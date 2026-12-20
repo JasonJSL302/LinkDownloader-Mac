@@ -1,4 +1,5 @@
 """「已下载的视频」：大封面网格（和列表可以切换）、「详细信息」窗口（电脑版）。"""
+from .config import tool_name
 import logging
 import glob
 import hashlib
@@ -27,7 +28,7 @@ _IMAGES = ('.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.bmp')
 
 def probe(path):
     """从文件里读分辨率、编码、时长……（details.rows 的 media）。图文文件夹、读不出来的返回空的。"""
-    ff = os.path.join(ffmpeg_dir() or '', 'ffprobe.exe')
+    ff = os.path.join(ffmpeg_dir() or '', tool_name('ffprobe'))
     if not os.path.isfile(path or '') or not os.path.isfile(ff) or os.path.splitext(path)[1].lower() in _IMAGES[:4]:
         return {}
     try:
@@ -125,7 +126,7 @@ class LibraryCovers(QObject):
 
     @staticmethod
     def _from_video(path, meta):
-        ff = os.path.join(ffmpeg_dir() or '', 'ffmpeg.exe')
+        ff = os.path.join(ffmpeg_dir() or '', tool_name('ffmpeg'))
         if not os.path.isfile(ff):
             return None
         at = min(10.0, (meta.get('dur') or 0) * 0.1)
